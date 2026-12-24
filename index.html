@@ -202,8 +202,7 @@
 </style>
 </head>
 <body class="font-roboto bg-alabaster text-ink ...">
-
-  <!-- ===================================================================== -->
+<!-- ===================================================================== -->
   <!-- FIXED MINIMALIST NAVIGATION HEADER                                    -->
   <!-- ===================================================================== -->
   <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-obsidian/75 backdrop-blur-md border-b border-white/10 text-white">
@@ -246,9 +245,6 @@
   <main id="view-home" class="block">
     <div id="hero-scroll-track" class="hero-scroll-track">
       <div class="hero-sticky-viewport">
-
-        <!-- Ambient Characteristic Wave Curves Canvas -->
-        <canvas id="hero-waves-canvas" class="absolute inset-0 w-full h-full pointer-events-none" style="opacity: 0.55;"></canvas>
 
         <!-- =============================================================== -->
         <!-- FRAME 1: ARYADEV PADHI PORTRAIT                                 -->
@@ -346,7 +342,7 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- FRAME 2: FELIX HAUSDORFF PORTRAIT + TYPEWRITER PASSAGE          -->
+        <!-- FRAME 2: FELIX HAUSDORFF PORTRAIT + STATIC PASSAGE              -->
         <!-- =============================================================== -->
         <section id="hero-frame-2" class="hero-frame-layer" style="opacity: 0; pointer-events: none;">
           <!-- Portrait Container (Spans Full Page From Left) -->
@@ -413,15 +409,16 @@
             <div id="frame2-fullbleed-scrim" class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-obsidian/35 to-transparent pointer-events-none"></div>
           </div>
 
-          <!-- Felix Hausdorff Typewriter Passage, Citation & Hausdorff Space Formula -->
+          <!-- Felix Hausdorff Static Passage, Citation & Hausdorff Space Formula -->
           <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-12 w-full pt-14">
             <div class="max-w-3xl">
               <p id="frame2-attribution" class="font-mono text-[11px] uppercase tracking-[0.24em] text-amber-300/85 mb-3">
                 Felix Hausdorff · 1868 – 1942
               </p>
 
+              <!-- Keeps the ID so JS can still populate the quote, cursor removed -->
               <p id="frame2-quote-display" class="typewriter-quote-text" style="color: #FAF8F5; opacity: 0.7;" aria-label="Felix Hausdorff quote on neighborhoods and point set theory">
-                <span id="frame2-typewriter-text"></span><span id="frame2-typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
+                <span id="frame2-typewriter-text"></span>
               </p>
 
               <div class="mt-5 pt-3.5 border-t border-white/15 flex flex-wrap items-baseline justify-between gap-3">
@@ -458,7 +455,6 @@
       </div>
     </div>
   </main>
-
  <!-- ===================================================================== -->
 <!-- VIEW 2: ABOUT ME TAB (Editorial Monograph Layout)                     -->
 <!-- ===================================================================== -->
@@ -882,201 +878,239 @@
   </section>
 
 <!-- ===================================================================== -->
-  <!-- VIEW 5: TEACHING (INTERACTIVE LISTS + MISCELLANEOUS SIDEBAR)          -->
-  <!-- ===================================================================== -->
-  <section id="view-lectures" class="hidden min-h-screen bg-alabaster text-ink pt-28 pb-20 px-5 sm:px-10">
-    <div class="max-w-6xl mx-auto space-y-8">
-      <!-- Page Header -->
-      <div class="border-b border-hairline pb-5">
-        <div class="font-mono text-xs uppercase tracking-[0.22em] text-accent">Courses &amp; Instruction</div>
-        <h1 class="font-serif text-4xl sm:text-5xl text-ink tracking-tight mt-1">Teaching</h1>
-      </div>
+<!-- VIEW 5: TEACHING (INTERACTIVE LISTS + MISCELLANEOUS SIDEBAR)          -->
+<!-- ===================================================================== -->
+<section id="view-lectures" class="hidden min-h-screen bg-alabaster text-ink pt-28 pb-20 px-5 sm:px-10">
+  <div class="max-w-6xl mx-auto space-y-8">
+    <!-- Page Header -->
+    <div class="border-b border-hairline pb-5">
+      <div class="font-mono text-xs uppercase tracking-[0.22em] text-accent">Courses &amp; Instruction</div>
+      <h1 class="font-serif text-4xl sm:text-5xl text-ink tracking-tight mt-1">Teaching</h1>
+    </div>
 
-      <!-- Two-Column Academic Layout: Left (Current + Past Lists) | Right (Misc Panel) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Two-Column Academic Layout: Left (Current + Past Lists) | Right (Misc Panel) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- LEFT COLUMN: TOP-TO-BOTTOM INTERACTIVE LISTS -->
-        <div class="lg:col-span-8 space-y-10">
+      <!-- LEFT COLUMN: TOP-TO-BOTTOM INTERACTIVE LISTS -->
+      <div class="lg:col-span-8 space-y-10">
 
-          <!-- 1. CURRENT TEACHING (TOP) -->
-          <div class="space-y-3">
-            <div class="flex items-baseline justify-between border-b border-ink/20 pb-2">
-              <h2 class="font-serif text-2xl text-ink">Current Teaching</h2>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Active</span>
-            </div>
+        <!-- 1. CURRENT TEACHING (TOP) -->
+        <div class="space-y-3">
+          <div class="flex items-baseline justify-between border-b border-ink/20 pb-2">
+            <h2 class="font-serif text-2xl text-ink">Current Teaching</h2>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Active</span>
+          </div>
 
-            <div class="divide-y divide-hairline border-b border-hairline">
-              <!-- MATH.UA-121 Interactive Row (Open by default) -->
-              <div class="py-4">
-                <button
-                  type="button"
-                  onclick="toggleTeachingRow('curr-math121', 'icon-curr-math121')"
-                  aria-expanded="true"
-                  class="w-full text-left flex items-baseline justify-between gap-4 group focus:outline-none"
-                >
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="font-mono text-xs font-medium text-accent">New York UNIVERSITY</span>
-                    <span class="font-mono text-xs font-medium text-accent">MATH.UA-121</span>
-                    <span class="font-serif text-xl text-ink group-hover:text-accent transition-colors">Calculus 1</span>
-                    <span class="text-xs text-muted">&mdash; Recitation Instructor</span>
-                  </div>
-                  <span id="icon-curr-math121" class="font-mono text-sm text-muted select-none shrink-0">&minus;</span>
-                </button>
-
-                <div id="curr-math121" class="mt-3 pl-0 sm:pl-4 border-l-2 border-hairline space-y-2 text-sm text-muted">
-                  <p>
-                    <span class="font-medium text-ink">Office Hours:</span> MW 11&ndash;12, Courant Room 905
-                  </p>
-                  <p>
-                    <span class="font-medium text-ink">Contact:</span> Reach via Ed Discussion, or email
-                    <a href="mailto:ap9708@nyu.edu" class="text-ink underline decoration-hairline underline-offset-2 hover:decoration-ink">ap9708@nyu.edu</a>
-                  </p>
-                  <p class="pt-0.5">
-                    <a
-                      href="https://drive.google.com/file/d/1v4moL6JuLwcqCwbLMHM4IpILBKZOBWLv/view?usp=drive_link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium"
-                    >
-                      Class notes
-                    </a>
-                  </p>
+          <div class="divide-y divide-hairline border-b border-hairline">
+            <!-- MATH.UA-123 Interactive Row (Open by default) -->
+            <div class="py-4">
+              <button
+                type="button"
+                onclick="toggleTeachingRow('curr-math123', 'icon-curr-math123')"
+                aria-expanded="true"
+                class="w-full text-left flex items-baseline justify-between gap-4 group focus:outline-none"
+              >
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="font-mono text-xs font-medium text-accent">NEW YORK UNIVERSITY</span>
+                  <span class="font-mono text-xs font-medium text-accent">MATH.UA-123</span>
+                  <span class="font-serif text-xl text-ink group-hover:text-accent transition-colors">Calculus 3</span>
+                  <span class="text-xs text-muted">&mdash; Recitation Instructor</span>
                 </div>
+                <span id="icon-curr-math123" class="font-mono text-sm text-muted select-none shrink-0">&minus;</span>
+              </button>
+
+              <div id="curr-math123" class="mt-3 pl-0 sm:pl-4 border-l-2 border-hairline space-y-2 text-sm text-muted">
+                <p>
+                  <span class="font-medium text-ink">Office Hours:</span> TBA
+                </p>
+                <p>
+                  <span class="font-medium text-ink">Contact:</span> Email
+                  <a href="mailto:ap9708@nyu.edu" class="text-ink underline decoration-hairline underline-offset-2 hover:decoration-ink">ap9708@nyu.edu</a>
+                </p>
+                <p class="pt-0.5">
+                  <a
+                    href="https://drive.google.com/file/d/1OvwvRbI59wCqz9vPMB4KeDTAEbXoENEE/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium"
+                  >
+                    Class notes
+                  </a>
+                </p>
+                <p class="text-red-600 text-xs sm:text-sm font-medium">
+                  Keep checking for updated notes. I highly recommend looking at them before every recitation.
+                </p>
               </div>
             </div>
           </div>
-
-         <!-- 2. PAST TEACHING (BOTTOM — HIDDEN CONTENTS UNTIL CLICKED) -->
-          <div class="space-y-3">
-            <div class="flex items-baseline justify-between border-b border-ink/20 pb-2">
-              <h2 class="font-serif text-2xl text-ink">Past Teaching</h2>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Archive</span>
-            </div>
-
-            <div class="divide-y divide-hairline border-b border-hairline">
-              <!-- Arizona State University Row (Collapsed / Hidden by default) -->
-              <div class="py-4">
-                <button
-                  type="button"
-                  onclick="toggleTeachingRow('past-asu', 'icon-past-asu')"
-                  aria-expanded="false"
-                  class="w-full text-left flex items-baseline justify-between gap-4 group focus:outline-none"
-                >
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="font-mono text-xs font-medium text-accent">ARIZONA STATE UNIVERSITY</span>
-                    <span class="font-serif text-xl text-ink group-hover:text-accent transition-colors">Tutor &amp; Teaching Assistant</span>
-                  </div>
-                  <span id="icon-past-asu" class="font-mono text-sm text-muted select-none shrink-0">+</span>
-                </button>
-
-                <!-- Hidden Contents -->
-                <div id="past-asu" class="hidden mt-3 pl-0 sm:pl-4 border-l-2 border-hairline text-sm text-muted">
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 list-disc list-inside">
-                    <li>Calculus I, II &amp; III</li>
-                    <li>Calculus for Economics</li>
-                    <li>Linear Algebra</li>
-                    <li>Advanced Linear Algebra</li>
-                    <li>Mathematical Structures</li>
-                    <li>Ordinary Differential Equations</li>
-                    <li>Partial Differential Equations</li>
-                    <li>Advanced Calculus</li>
-                    <li>Real Analysis</li>
-                    <li>Complex Analysis</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        <!-- RIGHT COLUMN: MISCELLANEOUS MATERIALS PANEL -->
-        <aside class="lg:col-span-4 rounded-2xl bg-white border border-hairline p-6 space-y-4">
-          <div class="border-b border-hairline pb-3">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-accent">Resources</div>
-            <h2 class="font-serif text-xl text-ink mt-0.5">Miscellaneous Materials</h2>
+        <!-- 2. PAST TEACHING (BOTTOM — HIDDEN CONTENTS UNTIL CLICKED) -->
+        <div class="space-y-3">
+          <div class="flex items-baseline justify-between border-b border-ink/20 pb-2">
+            <h2 class="font-serif text-2xl text-ink">Past Teaching</h2>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Archive</span>
           </div>
 
-          <ul class="divide-y divide-hairline text-sm">
-            <li class="py-3 first:pt-0">
+          <div class="divide-y divide-hairline border-b border-hairline">
+            <!-- MATH.UA-121 Row (Collapsed by default) -->
+            <div class="py-4">
               <button
                 type="button"
-                onclick="toggleTeachingRow('misc-item-1', 'icon-misc-1')"
-                class="w-full text-left flex items-center justify-between gap-2 font-medium text-ink hover:text-accent transition-colors"
+                onclick="toggleTeachingRow('past-math121', 'icon-past-math121')"
+                aria-expanded="false"
+                class="w-full text-left flex items-baseline justify-between gap-4 group focus:outline-none"
               >
-                <span>NYU Courant qualifying exam overview</span>
-                <span id="icon-misc-1" class="font-mono text-xs text-muted">+</span>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="font-mono text-xs font-medium text-accent">NEW YORK UNIVERSITY</span>
+                  <span class="font-mono text-xs font-medium text-accent">MATH.UA-121</span>
+                  <span class="font-serif text-xl text-ink group-hover:text-accent transition-colors">Calculus 1</span>
+                  <span class="text-xs text-muted">&mdash; Recitation Instructor</span>
+                </div>
+                <span id="icon-past-math121" class="font-mono text-sm text-muted select-none shrink-0">+</span>
               </button>
-              <div id="misc-item-1" class="hidden mt-2.5 pl-3 border-l-2 border-hairline flex flex-col space-y-1.5 text-xs">
-                <a
-                  href="https://drive.google.com/file/d/1v4moL6JuLwcqCwbLMHM4IpILBKZOBWLv/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium w-fit"
-                >
-                  Advanced Calculus
-                </a>
-                <a
-                  href="https://drive.google.com/file/d/1jXEwCHhWFaj7Aq-0Nt8bNGSVLE_VW-fU/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium w-fit"
-                >
-                  Linear Algebra
-                </a>
-                <a
-                  href="https://drive.google.com/file/d/1teKO0zfKqK7lNU8MPmhOnFhWyw7LJz4B/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium w-fit"
-                >
-                  Complex Analysis
-                </a>
-              </div>
-            </li>
 
-            <li class="py-3">
-              <button
-                type="button"
-                onclick="toggleTeachingRow('misc-item-2', 'icon-misc-2')"
-                class="w-full text-left flex items-center justify-between gap-2 font-medium text-ink hover:text-accent transition-colors"
-              >
-                <span>PDEs &amp; Sobolev Spaces</span>
-                <span id="icon-misc-2" class="font-mono text-xs text-muted">+</span>
-              </button>
-              <div id="misc-item-2" class="hidden mt-2.5 pl-3 border-l-2 border-hairline space-y-1.5 text-xs text-muted leading-relaxed">
-                <p>Notes covering Evans' <em>Partial Differential Equations</em>, Chapters 5&ndash;8.</p>
-                <a
-                  href="https://drive.google.com/file/d/14PNaptOlNMG5kPHyLxMNQCc_zCACcL-_/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium"
-                >
-                  Notes
-                </a>
+              <!-- Hidden Contents -->
+              <div id="past-math121" class="hidden mt-3 pl-0 sm:pl-4 border-l-2 border-hairline space-y-2 text-sm text-muted">
+                <p>
+                  <span class="font-medium text-ink">Contact:</span> Email
+                  <a href="mailto:ap9708@nyu.edu" class="text-ink underline decoration-hairline underline-offset-2 hover:decoration-ink">ap9708@nyu.edu</a>
+                </p>
+                <p class="pt-0.5">
+                  <a
+                    href="https://drive.google.com/file/d/1wrT4z-a-uwgNVuZArSKgA9MGCqwgeL8o/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium"
+                  >
+                    Class notes
+                  </a>
+                </p>
               </div>
-            </li>
+            </div>
 
-            <li class="py-3 last:pb-0">
+            <!-- Arizona State University Row (Collapsed / Hidden by default) -->
+            <div class="py-4">
               <button
                 type="button"
-                onclick="toggleTeachingRow('misc-item-3', 'icon-misc-3')"
-                class="w-full text-left flex items-center justify-between gap-2 font-medium text-ink hover:text-accent transition-colors"
+                onclick="toggleTeachingRow('past-asu', 'icon-past-asu')"
+                aria-expanded="false"
+                class="w-full text-left flex items-baseline justify-between gap-4 group focus:outline-none"
               >
-                <span>Some notes on Analysis</span>
-                <span id="icon-misc-3" class="font-mono text-xs text-muted">+</span>
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span class="font-mono text-xs font-medium text-accent">ARIZONA STATE UNIVERSITY</span>
+                  <span class="font-serif text-xl text-ink group-hover:text-accent transition-colors">Tutor &amp; Teaching Assistant</span>
+                </div>
+                <span id="icon-past-asu" class="font-mono text-sm text-muted select-none shrink-0">+</span>
               </button>
-              <div id="misc-item-3" class="hidden mt-2 text-xs text-muted leading-relaxed">
-                Additional expository notes and exam review sheets posted throughout the semester.
+
+              <!-- Hidden Contents -->
+              <div id="past-asu" class="hidden mt-3 pl-0 sm:pl-4 border-l-2 border-hairline text-sm text-muted">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 list-disc list-inside">
+                  <li>Calculus I, II &amp; III</li>
+                  <li>Calculus for Economics</li>
+                  <li>Linear Algebra</li>
+                  <li>Advanced Linear Algebra</li>
+                  <li>Mathematical Structures</li>
+                  <li>Ordinary Differential Equations</li>
+                  <li>Partial Differential Equations</li>
+                  <li>Advanced Calculus</li>
+                  <li>Real Analysis</li>
+                  <li>Complex Analysis</li>
+                </ul>
               </div>
-            </li>
-          </ul>
-        </aside>
+            </div>
+          </div>
+        </div>
 
       </div>
-    </div>
-  </section>
 
+      <!-- RIGHT COLUMN: MISCELLANEOUS MATERIALS PANEL -->
+      <aside class="lg:col-span-4 rounded-2xl bg-white border border-hairline p-6 space-y-4">
+        <div class="border-b border-hairline pb-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-accent">Resources</div>
+          <h2 class="font-serif text-xl text-ink mt-0.5">Miscellaneous Materials</h2>
+        </div>
+
+        <ul class="divide-y divide-hairline text-sm">
+          <li class="py-3 first:pt-0">
+            <button
+              type="button"
+              onclick="toggleTeachingRow('misc-item-1', 'icon-misc-1')"
+              class="w-full text-left flex items-center justify-between gap-2 font-medium text-ink hover:text-accent transition-colors"
+            >
+              <span>NYU Courant qualifying exam overview</span>
+              <span id="icon-misc-1" class="font-mono text-xs text-muted">+</span>
+            </button>
+            <div id="misc-item-1" class="hidden mt-2.5 pl-3 border-l-2 border-hairline flex flex-col space-y-1.5 text-xs">
+              <a
+                href="https://drive.google.com/file/d/1v4moL6JuLwcqCwbLMHM4IpILBKZOBWLv/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium w-fit"
+              >
+                Advanced Calculus
+              </a>
+              <a
+                href="https://drive.google.com/file/d/1jXEwCHhWFaj7Aq-0Nt8bNGSVLE_VW-fU/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium w-fit"
+              >
+                Linear Algebra
+              </a>
+              <a
+                href="https://drive.google.com/file/d/1teKO0zfKqK7lNU8MPmhOnFhWyw7LJz4B/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium w-fit"
+              >
+                Complex Analysis
+              </a>
+            </div>
+          </li>
+
+          <li class="py-3">
+            <button
+              type="button"
+              onclick="toggleTeachingRow('misc-item-2', 'icon-misc-2')"
+              class="w-full text-left flex items-center justify-between gap-2 font-medium text-ink hover:text-accent transition-colors"
+            >
+              <span>PDEs &amp; Sobolev Spaces</span>
+              <span id="icon-misc-2" class="font-mono text-xs text-muted">+</span>
+            </button>
+            <div id="misc-item-2" class="hidden mt-2.5 pl-3 border-l-2 border-hairline space-y-1.5 text-xs text-muted leading-relaxed">
+              <p>Notes covering Evans' <em>Partial Differential Equations</em>, Chapters 5&ndash;8.</p>
+              <a
+                href="https://drive.google.com/file/d/14PNaptOlNMG5kPHyLxMNQCc_zCACcL-_/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block text-blue-600 underline underline-offset-2 hover:text-blue-800 font-medium"
+              >
+                Notes
+              </a>
+            </div>
+          </li>
+
+          <li class="py-3 last:pb-0">
+            <button
+              type="button"
+              onclick="toggleTeachingRow('misc-item-3', 'icon-misc-3')"
+              class="w-full text-left flex items-center justify-between gap-2 font-medium text-ink hover:text-accent transition-colors"
+            >
+              <span>Some notes on Analysis</span>
+              <span id="icon-misc-3" class="font-mono text-xs text-muted">+</span>
+            </button>
+            <div id="misc-item-3" class="hidden mt-2 text-xs text-muted leading-relaxed">
+              Additional expository notes and exam review sheets posted throughout the semester.
+            </div>
+          </li>
+        </ul>
+      </aside>
+
+    </div>
+  </div>
+</section>
   <!-- ===================================================================== -->
   <!-- EDITORIAL FOOTER (SHOWN ON INNER TABS)                                -->
   <!-- ===================================================================== -->
@@ -4314,119 +4348,108 @@ function toggleTeachingRow(contentId, iconId) {
             calloutTitle: 'Rankine–Hugoniot Relation',
             calloutBody: `Across a smooth curve of discontinuity $x = x_s(t)$ separating left state $u_-$ and right state $u_+$, conservation of mass requires the shock speed $s = \\dot{x}_s(t)$ to satisfy $$s\\,[u] = [f(u)] \\quad \\Longleftrightarrow \\quad s = \\frac{f(u_+) - f(u_-)}{u_+ - u_-}.$$`,
             tex: `\\section{Rankine-Hugoniot Condition}\n$s(u_+ - u_-) = f(u_+) - f(u_-)$`
+          },
+          {
+            title: '3. Entropy Conditions & Uniqueness',
+            body: `Weak solutions are generally non-unique. To select the physically admissible vanishing-viscosity limit $u = \\lim_{\\varepsilon \\to 0} u^\\varepsilon$ of $\\partial_t u^\\varepsilon + \\partial_x f(u^\\varepsilon) = \\varepsilon \\partial_{xx} u^\\varepsilon$, we impose the Lax entropy condition.`,
+            calloutTitle: 'Lax Entropy Condition',
+            calloutBody: `For a convex flux $f''(u) > 0$, a shock from $u_-$ to $u_+$ is admissible if and only if characteristics impinge into the shock from both sides: $$f'(u_-) > s > f'(u_+).$$`,
+            tex: `\\section{Lax Entropy Condition}\n$f'(u_-) > s > f'(u_+)$`
           }
         ]
       },
       {
-        code: 'MATH 431',
-        title: 'Foundations of General Topology (After Hausdorff)',
+        code: 'MATH 422',
+        title: 'General Topology & Separation Axioms',
         term: 'Seminar Notes · 2 Chapters',
         chapters: [
           {
-            title: '1. Neighborhood Axioms & Separation (T₂)',
-            body: `In his 1914 treatise Grundzüge der Mengenlehre, Felix Hausdorff freed convergence and continuity from metric distance functions by axiomatizing a system of neighborhoods $\\mathcal{U}(x)$ assigned to each point $x \\in X$.`,
-            calloutTitle: 'Definition (Hausdorff Space / T₂ Axiom)',
-            calloutBody: `A topological space $(X, \\mathcal{T})$ is called a Hausdorff space if for any two distinct points $x \\ne y$ in $X$, there exist disjoint open neighborhoods $U_x, U_y \\in \\mathcal{T}$ such that $$x \\in U_x, \\quad y \\in U_y, \\quad \\text{and} \\quad U_x \\cap U_y = \\varnothing.$$`,
-            tex: `\\section{Hausdorff Spaces}\n$\\forall x \\neq y \\in X, \\exists U_x, U_y \\in \\mathcal{T} : U_x \\cap U_y = \\varnothing.$`
+            title: '1. Hausdorff Neighborhood Axioms (1914)',
+            body: `In <em>Grundzüge der Mengenlehre</em>, Felix Hausdorff abstracted the notion of open neighborhood away from metric distance. A topological space $(X, \\mathcal{T})$ is Hausdorff ($T_2$) if distinct points admit disjoint open neighborhoods.`,
+            calloutTitle: 'Hausdorff Separation Axiom',
+            calloutBody: `$$\\forall\\, x \\ne y \\in X,\\quad \\exists\\, U_x, U_y \\in \\mathcal{T} \\quad \\text{such that} \\quad x \\in U_x,\\ y \\in U_y,\\ U_x \\cap U_y = \\varnothing.$$`,
+            tex: `\\section{Hausdorff Spaces}\nEvery compact subset of a Hausdorff space is closed.`
           },
           {
-            title: '2. Compactness & Closed Subsets',
-            body: `The $T_2$ separation axiom ensures that compact subsets behave like closed bounded sets in Euclidean space, preventing pathological non-unique limits.`,
-            calloutTitle: 'Theorem (Compact Subsets of Hausdorff Spaces)',
-            calloutBody: `Every compact subset $K$ of a Hausdorff space $(X, \\mathcal{T})$ is closed in $X$. Consequently, any continuous bijection $f : K \\to Y$ from a compact space onto a Hausdorff space is a homeomorphism.`,
-            tex: `\\section{Compactness in T2 Spaces}\nEvery compact subset of a Hausdorff space is closed.`
+            title: '2. Compactness & Uniqueness of Limits',
+            body: `The $T_2$ axiom ensures that every convergent sequence (and more generally, every convergent net or filter) in $X$ possesses at most one limit, making analysis well-posed on general manifolds.`,
+            calloutTitle: 'Proposition',
+            calloutBody: `If $X$ is Hausdorff and $K \\subseteq X$ is compact, then $K$ is closed in $X$.`,
+            tex: `\\begin{proposition}\nCompact subsets of Hausdorff spaces are closed.\n\\end{proposition}`
           }
         ]
       }
     ];
 
-    function renderLecturesPage() {
-      const courseListEl = document.getElementById('lecture-course-list');
-      const readerEl = document.getElementById('lecture-reader-panel');
-      if (!courseListEl || !readerEl) return;
+    function renderLectureNotesPage() {
+      const courseList = document.getElementById('lecture-course-list');
+      const chapterList = document.getElementById('lecture-chapter-list');
+      const reader = document.getElementById('lecture-reader-content');
+      if (!courseList || !chapterList || !reader) return;
 
-      courseListEl.innerHTML = LECTURES_DATA.map((course, idx) => {
+      const course = LECTURES_DATA[appState.activeCourseIdx] || LECTURES_DATA[0];
+      const chapter = course.chapters[appState.activeChapterIdx] || course.chapters[0];
+
+      courseList.innerHTML = LECTURES_DATA.map((c, idx) => {
         const active = idx === appState.activeCourseIdx;
         return `
-          <button
-            type="button"
-            onclick="selectLectureCourse(${idx})"
-            class="w-full text-left p-4 rounded-2xl border transition-all ${
-              active
-                ? 'bg-ink text-white border-ink shadow-sm'
-                : 'bg-white text-ink border-hairline hover:border-zinc-400'
-            }"
-          >
-            <div class="font-mono text-[11px] uppercase tracking-wider ${active ? 'text-zinc-300' : 'text-accent'}">${course.code}</div>
-            <div class="font-serif text-xl mt-1">${course.title}</div>
-            <div class="text-xs mt-1 ${active ? 'text-zinc-300' : 'text-muted'}">${course.term}</div>
+          <button type="button" onclick="selectLectureCourse(${idx})" class="w-full text-left p-3 rounded-xl border transition-all ${active ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-hairline hover:border-zinc-400'}">
+            <div class="font-mono text-[10px] uppercase tracking-wider ${active ? 'text-zinc-300' : 'text-accent'}">${c.code}</div>
+            <div class="font-serif text-base mt-0.5 leading-snug">${c.title}</div>
           </button>
         `;
       }).join('');
 
-      const activeCourse = LECTURES_DATA[appState.activeCourseIdx] || LECTURES_DATA[0];
-      const activeChapter = activeCourse.chapters[appState.activeChapterIdx] || activeCourse.chapters[0];
+      chapterList.innerHTML = course.chapters.map((ch, idx) => {
+        const active = idx === appState.activeChapterIdx;
+        return `
+          <button type="button" onclick="selectLectureChapter(${idx})" class="w-full text-left px-3 py-2 rounded-lg text-xs transition-colors ${active ? 'bg-alabaster text-ink font-medium border border-hairline' : 'text-muted hover:text-ink'}">
+            ${ch.title}
+          </button>
+        `;
+      }).join('');
 
-      readerEl.innerHTML = `
-        <div class="p-6 sm:p-8 rounded-2xl bg-white border border-hairline space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
-            <div>
-              <div class="font-mono text-xs uppercase tracking-wider text-accent">${activeCourse.code} · ${activeCourse.title}</div>
-              <h2 class="font-serif text-2xl sm:text-3xl text-ink mt-1">${activeChapter.title}</h2>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="downloadLectureTex()" class="px-3 py-1.5 rounded-lg bg-alabaster border border-hairline text-xs font-mono text-ink hover:bg-zinc-200/70">
-                .tex
-              </button>
-              <button type="button" onclick="downloadLectureTxt()" class="px-3 py-1.5 rounded-lg bg-ink text-white text-xs font-mono hover:bg-zinc-800">
-                Download Notes
-              </button>
-            </div>
+      reader.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-4">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-accent">${course.code} · ${course.term}</div>
+            <h2 class="font-serif text-3xl text-ink mt-1">${chapter.title}</h2>
           </div>
-
-          <div class="flex flex-wrap gap-2">
-            ${activeCourse.chapters
-              .map(
-                (ch, cIdx) => `
-                <button
-                  type="button"
-                  onclick="selectLectureChapter(${cIdx})"
-                  class="px-3 py-1.5 rounded-full text-xs font-medium ${
-                    cIdx === appState.activeChapterIdx
-                      ? 'bg-accent text-white'
-                      : 'bg-alabaster border border-hairline text-muted hover:text-ink'
-                  }"
-                >
-                  ${ch.title}
-                </button>
-              `
-              )
-              .join('')}
+          <div class="flex gap-2">
+            <button type="button" onclick="downloadChapterTex()" class="px-3 py-1.5 rounded-lg bg-alabaster border border-hairline text-xs font-medium text-ink hover:bg-zinc-200/70">
+              Download .tex
+            </button>
+            <button type="button" onclick="switchTab('calculator')" class="px-3 py-1.5 rounded-lg bg-accent text-white text-xs font-medium hover:opacity-90">
+              Open Shock Lab →
+            </button>
           </div>
-
-          <p class="text-sm sm:text-base text-ink/90 leading-relaxed">
-            ${activeChapter.body}
-          </p>
-
-          <div class="p-5 rounded-xl bg-alabaster border-l-4 border-accent space-y-2">
-            <div class="font-mono text-xs uppercase tracking-wider text-accent">${activeChapter.calloutTitle}</div>
-            <div class="text-sm text-ink leading-relaxed">${activeChapter.calloutBody}</div>
-          </div>
+        </div>
+        <p class="text-base text-ink/90 leading-relaxed">${chapter.body}</p>
+        <div class="p-5 rounded-xl bg-alabaster border-l-4 border-accent space-y-2">
+          <div class="font-mono text-xs uppercase tracking-wider text-accent font-medium">${chapter.calloutTitle}</div>
+          <div class="text-sm text-ink leading-relaxed">${chapter.calloutBody}</div>
         </div>
       `;
 
-      renderMathInElementSafe(readerEl);
+      renderMathInElementSafe(reader);
     }
 
     function selectLectureCourse(idx) {
       appState.activeCourseIdx = idx;
       appState.activeChapterIdx = 0;
-      renderLecturesPage();
+      renderLectureNotesPage();
     }
 
     function selectLectureChapter(idx) {
       appState.activeChapterIdx = idx;
-      renderLecturesPage();
+      renderLectureNotesPage();
+    }
+
+    function downloadChapterTex() {
+      const course = LECTURES_DATA[appState.activeCourseIdx];
+      const ch = course.chapters[appState.activeChapterIdx];
+      const content = `\\documentclass{article}\n\\usepackage{amsmath,amsthm,amssymb}\n\\title{${course.code}: ${ch.title}}\n\\author{Aryadev Padhi}\n\\begin{document}\n\\maketitle\n\n${ch.tex}\n\n\\end{document}`;
+      triggerTextDownload(`${course.code.replace(/\s+/g, '_')}_chapter_${appState.activeChapterIdx + 1}.tex`, content);
     }
 
     function triggerTextDownload(filename, content) {
@@ -4439,43 +4462,24 @@ function toggleTeachingRow(contentId, iconId) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    }
-
-    function downloadLectureTex() {
-      const course = LECTURES_DATA[appState.activeCourseIdx];
-      const ch = course.chapters[appState.activeChapterIdx];
-      triggerTextDownload(`${course.code.replace(/\s+/g, '_')}_notes.tex`, `% ${course.title} — Aryadev Padhi\n${ch.tex}\n`);
-      showToast('Downloaded LaTeX source (.tex)');
-    }
-
-    function downloadLectureTxt() {
-      const course = LECTURES_DATA[appState.activeCourseIdx];
-      const ch = course.chapters[appState.activeChapterIdx];
-      const plain = `${course.code}: ${course.title}\n${ch.title}\n\n${ch.body}\n\n${ch.calloutTitle}:\n${ch.calloutBody}\n`;
-      triggerTextDownload(`${course.code.replace(/\s+/g, '_')}_notes.txt`, plain);
-      showToast('Downloaded lecture notes (.txt)');
+      showToast(`Downloaded ${filename}`);
     }
 
     /* =====================================================================
-       9. INITIALIZATION ON DOM CONTENT LOADED
+       9. INITIALIZATION ON WINDOW LOAD
        ===================================================================== */
-    document.addEventListener('DOMContentLoaded', async () => {
-      initCropCanvasInteractions();
+    window.addEventListener('DOMContentLoaded', async () => {
       applyInitialHtmlImageSources();
+      renderAboutMeContent();
       await loadHeroSettings();
       syncEditorInputsWithState();
       syncAboutEditorInputsWithState();
-      renderAboutMeContent();
-      startFrame1Typewriter();
+      initCropCanvasInteractions();
       initHeroScrollAndWaves();
-
-      resetSimulation();
+      startFrame1Typewriter();
       renderPublicationsPage();
-      renderLecturesPage();
-      renderMathInElementSafe(document.body);
-    });
-
-    window.addEventListener('load', () => {
+      renderLectureNotesPage();
+      resetSimulation();
       renderMathInElementSafe(document.body);
     });
   </script>
